@@ -831,6 +831,16 @@
     </div>
   </div>
 
+  <!-- ── Outlet Team by Position (Active Alproean · Branch TALENTA contains "Apotek Alpro") ── -->
+  <div class="chart-card" style="margin-bottom:14px;">
+    <div class="chart-title">🏪 Outlet Team per Posisi <span class="data-badge real">✅ Real Data</span></div>
+    <div class="chart-subtitle" id="ov-outlet-subtitle">Active Alproean · Branch TALENTA mengandung "Apotek Alpro"</div>
+    <div style="display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:14px;align-items:start;margin-top:8px;">
+      <div id="ov-outlet-table" style="max-height:340px;overflow:auto;"></div>
+      <div><canvas id="chart-ov-outlet-pos" style="max-height:340px;"></canvas></div>
+    </div>
+  </div>
+
   <!-- ── Data Completeness Tracker ─────────────────────────────── -->
   <div class="chart-card" style="margin-bottom:14px;">
     <div class="chart-title">📋 Data Completeness by Pillar</div>
@@ -1149,7 +1159,7 @@
       <div class="kpi-icon">💼</div>
       <div class="kpi-label">Kebutuhan Hiring</div>
       <div class="kpi-value" style="color:#4f46e5;" id="kpi-vacancies">—</div>
-      <div class="kpi-sub">Ops X PPM Headcount sheet</div>
+      <div class="kpi-sub">Recruitment &amp; Ops sheet (col M)</div>
       <span class="data-badge real">✅ Real Data</span>
     </div>
     <div class="kpi-card" style="border-color:#7c3aed;">
@@ -1247,48 +1257,54 @@
   <div class="section-title" style="border-color:#4f46e5;margin-top:8px;">
     <div class="dot" style="background:#4f46e5;"></div>
     🏪 Ops X PPM Headcount Dashboard
-    <span style="font-size:11px;font-weight:400;color:#6b7280;margin-left:8px;">Sumber: "Ops X PPM Headcount" sheet · Master Data</span>
+    <span style="font-size:11px;font-weight:400;color:#6b7280;margin-left:8px;">Sumber: sheet "Recruitment &amp; Ops - New 2" · Current = col E · Optimal = col G · Needs hiring = col M</span>
   </div>
 
   <!-- HC Summary KPI -->
-  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px;">
+  <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:14px;">
+    <div class="kpi-card" style="border-color:#2563eb;">
+      <div class="kpi-icon">👥</div>
+      <div class="kpi-label">Current Headcount</div>
+      <div class="kpi-value" style="color:#2563eb;" id="hc-current">—</div>
+      <div class="kpi-sub" id="hc-current-sub">Outlet saat ini</div>
+    </div>
+    <div class="kpi-card" style="border-color:#0d9488;">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-label">Optimal Headcount</div>
+      <div class="kpi-value" style="color:#0d9488;" id="hc-optimal">—</div>
+      <div class="kpi-sub" id="hc-optimal-sub">Kebutuhan ideal semua outlet</div>
+    </div>
     <div class="kpi-card" style="border-color:#dc2626;">
       <div class="kpi-icon">⚠️</div>
       <div class="kpi-label">Kebutuhan Hiring</div>
       <div class="kpi-value" style="color:#dc2626;" id="hc-hire-needed">—</div>
-      <div class="kpi-sub">Outlet kekurangan staf</div>
-    </div>
-    <div class="kpi-card" style="border-color:#0d9488;">
-      <div class="kpi-icon">✅</div>
-      <div class="kpi-label">Outlet Sudah OK</div>
-      <div class="kpi-value" style="color:#0d9488;" id="hc-ok-count">—</div>
-      <div class="kpi-sub">Terpenuhi / kelebihan</div>
+      <div class="kpi-sub" id="hc-hire-needed-sub">Outlet kekurangan staf</div>
     </div>
     <div class="kpi-card" style="border-color:#7c3aed;">
       <div class="kpi-icon">🏪</div>
       <div class="kpi-label">Outlet Perlu Hire</div>
       <div class="kpi-value" style="color:#7c3aed;" id="hc-need-hire-count">—</div>
-      <div class="kpi-sub">Masih kekurangan staf</div>
+      <div class="kpi-sub" id="hc-ok-count-sub">Masih kekurangan staf</div>
     </div>
   </div>
 
-  <!-- Vacant by Position Summary -->
+  <!-- Outlets needing hire -->
   <div class="chart-card" style="margin-bottom:14px;">
-    <div class="chart-title">📊 Kebutuhan Penggantian per Posisi (Total Semua Outlet)</div>
-    <div class="chart-subtitle">Vacancy karena resign/mutasi · Cols P–U dari Ops X PPM Headcount</div>
-    <div id="hc-vacant-summary" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:12px;"></div>
+    <div class="chart-title">📊 Outlet dengan Kebutuhan Hiring Terbesar</div>
+    <div class="chart-subtitle" id="hc-top-subtitle">Kolom M "Needs hiring" &gt; 0 · diurutkan dari kebutuhan terbesar</div>
+    <div id="hc-top-outlets" style="margin-top:8px;max-height:300px;overflow:auto;"></div>
   </div>
 
   <!-- HC Status Summary Chart -->
   <div class="chart-grid chart-grid-2" style="margin-bottom:14px;">
     <div class="chart-card">
       <div class="chart-title">🏪 Distribusi Status HC Outlet</div>
-      <div class="chart-subtitle">Sudah OK vs Harus Hiring vs Kelebihan</div>
+      <div class="chart-subtitle">Sudah OK vs Perlu Hiring vs Kelebihan (Over HC)</div>
       <canvas id="chart-hc-status"></canvas>
     </div>
     <div class="chart-card">
-      <div class="chart-title">💼 Vacancy by Position</div>
-      <div class="chart-subtitle">Total kebutuhan penggantian per posisi</div>
+      <div class="chart-title">📍 Kebutuhan Hiring per Kota</div>
+      <div class="chart-subtitle">Top 10 kota · total kolom M yang positif</div>
       <canvas id="chart-hc-vacant"></canvas>
     </div>
   </div>
@@ -2273,28 +2289,29 @@ const DATA = {
   hirePositions: ['Health Advisor', 'Apoteker', 'Branch Manager', 'TTK', 'Magang/Intern', 'Other'],
   hireByPosition: [98, 52, 18, 14, 32, 16],
 
-  // ── OPS X PPM HEADCOUNT — REAL DATA (Master Data workbook) ─────────
-  // Source: "Ops X PPM Headcount" sheet · Dynamic total row detection
-  // Total row (Row 219 from gviz): HC=614, Needed=48
-  // Vacancy by position (Row 220): SBM=0, BM=0, CE=0, HA=3, TTK=38, APT=10
+  // ── OPS X PPM HEADCOUNT — live from "Recruitment & Ops - New 2" ────
+  // Source sheet: 1eZSbHsq31jSjsHgphz-wGZ-xJoZ7sbc2tPNk9uzgifM
+  //   Col E = Current headcount | Col G = Optimal headcount | Col M = Needs hiring
+  // Values below are only a fallback until the live fetch completes.
   opsHC: {
-    currentHC: 614,           // Col M total (Updated HC)
-    optimumHC: 662,           // Col F total (Headcount Optimum) = currentHC + needed
-    hiringNeeded: 48,         // Col N total (Kebutuhan Hiring)
-    // Breakdown by position (Cols P-U: SBM, BM, CE, HA, TTK, APT)
-    vacancyByPosition: [
-      { name: 'SBM', count: 0, color: '#3b82f6' },
-      { name: 'BM', count: 0, color: '#10b981' },
-      { name: 'CE', count: 0, color: '#f59e0b' },
-      { name: 'HA', count: 3, color: '#ef4444' },
-      { name: 'TTK', count: 38, color: '#8b5cf6' },
-      { name: 'APT', count: 10, color: '#06b6d4' },
-    ],
-    // Status counts from Col N values in all outlet rows
-    okCount: 175,           // Outlets with "Sudah OK"
-    needHireCount: 36,      // Outlets with "Harus Hiring X"
-    surplusCount: 7,        // Outlets with "Kelebihan X"
+    currentHC: 698,
+    optimumHC: 722,
+    hiringNeeded: 39,        // sum of positive Col M (outlets short of staff)
+    surplusHC: 13,           // sum of negative Col M (outlets over HC), absolute
+    netNeed: 26,             // hiringNeeded - surplusHC
+    okCount: 189,            // outlets with Col M = 0
+    needHireCount: 37,       // outlets with Col M > 0
+    surplusCount: 13,        // outlets with Col M < 0
+    outletCount: 239,        // outlets with complete E/G/M data
+    pendingCheck: 9,         // outlets flagged "Cek data" (blank E/M) - excluded from totals
+    topOutlets: [],          // [{name, city, current, optimal, need}] need > 0, sorted desc
+    byCity: [],              // [{city, need}] need > 0, sorted desc
+    loaded: false,
   },
+
+  // Outlet team (Branch TALENTA contains "Apotek Alpro") by Job Position — live from Active Alproean
+  outletHC: 0,
+  outletByPosition: [],
 
   // Manpower gap — pending Trano/revenue data
   manpowerClusters: null,
@@ -3197,18 +3214,96 @@ async function fetchActiveHC() {
   }
   if (!rows || rows.length < 2) { console.warn('[ActiveHC] empty response'); return; }
 
+  // Locate columns by header name (fallback to known positions)
+  const hdr = rows[0].map(h => (h || '').replace(/\s+/g, ' ').trim().toLowerCase());
+  let posCol    = hdr.indexOf('job position');   if (posCol    < 0) posCol    = 2;
+  let branchCol = hdr.indexOf('branch talenta'); if (branchCol < 0) branchCol = 4;
+
   // Count valid rows: non-blank, non-error employee names AND must have a non-blank Employee ID
   // col[0] = Employee Name, col[1] = Employee ID
-  let activeCount = 0;
+  // Outlet team = "Branch TALENTA" contains the words "Apotek Alpro" (case-insensitive)
+  let activeCount = 0, outletCount = 0;
+  const posMap = {};   // UPPERCASE position -> outlet headcount
   for (let r = 1; r < rows.length; r++) {
     const name = (rows[r][0] || '').trim();
     const empId = (rows[r][1] || '').trim();
     const badName = !name || name === '#N/A' || name === '#REF!' || name === '#VALUE!';
     const badId   = !empId || empId === '#N/A' || empId === '#REF!';
-    if (!badName && !badId) activeCount++;
+    if (badName || badId) continue;
+    activeCount++;
+    const branch = (rows[r][branchCol] || '').toLowerCase();
+    if (branch.includes('apotek alpro')) {
+      outletCount++;
+      const pos = ((rows[r][posCol] || '').replace(/\s+/g, ' ').trim().toUpperCase()) || '(TANPA POSISI)';
+      posMap[pos] = (posMap[pos] || 0) + 1;
+    }
   }
+  DATA.outletByPosition = Object.entries(posMap)
+    .map(([pos, count]) => ({ pos, count }))
+    .sort((a, b) => b.count - a.count || a.pos.localeCompare(b.pos));
+  DATA.outletHC = outletCount;
   DATA.activeHC = activeCount;
+  console.log('[ActiveHC] Outlet team:', outletCount, 'of', activeCount, DATA.outletByPosition);
   console.log('[ActiveHC] Active HC count:', activeCount);
+}
+
+// ============================================================
+// LIVE FETCH — OPS X PPM HEADCOUNT  (sheet "Recruitment & Ops - New 2")
+// Col A = Nama Outlet | Col D = Kota | Col E = Current HC
+// Col G = Optimal HC  | Col M = Needs hiring (negative = over HC)
+// ============================================================
+const OPS_SHEET_ID   = '1eZSbHsq31jSjsHgphz-wGZ-xJoZ7sbc2tPNk9uzgifM';
+const OPS_SHEET_NAME = 'Recruitment & Ops - New 2';
+async function fetchOpsHeadcount() {
+  const url = `https://docs.google.com/spreadsheets/d/${OPS_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(OPS_SHEET_NAME)}`;
+  let rows;
+  try {
+    const resp = await fetch(url, { cache: 'no-store' });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    rows = parseGvizCSV(await resp.text());
+  } catch (err) {
+    console.warn('[OpsHC] fetch error — keeping fallback values:', err);
+    return;
+  }
+  if (!rows || rows.length < 3) { console.warn('[OpsHC] empty response'); return; }
+
+  // Data starts after the header row whose first cell is "Nama Outlet"
+  let start = rows.findIndex(r => (r[0] || '').trim().toLowerCase() === 'nama outlet');
+  start = start >= 0 ? start + 1 : 2;
+
+  const toInt = v => { const t = (v || '').toString().replace(/,/g, '').trim(); if (t === '') return null; const n = Number(t); return Number.isFinite(n) ? Math.round(n) : null; };
+
+  let current = 0, optimal = 0, hire = 0, surplus = 0, ok = 0, needN = 0, surN = 0, complete = 0, pending = 0;
+  const top = [], cityMap = {};
+  for (let r = start; r < rows.length; r++) {
+    const row  = rows[r];
+    const name = (row[0] || '').trim();
+    if (!name) continue;
+    const E = toInt(row[4]), G = toInt(row[6]), M = toInt(row[12]);
+    if (E === null || G === null || M === null) { pending++; continue; }   // e.g. "Cek data" rows
+    complete++;
+    current += E; optimal += G;
+    if (M > 0) {
+      hire += M; needN++;
+      const city = (row[3] || '').trim() || '(Tanpa kota)';
+      top.push({ name, city, current: E, optimal: G, need: M });
+      cityMap[city] = (cityMap[city] || 0) + M;
+    } else if (M < 0) { surplus += -M; surN++; }
+    else { ok++; }
+  }
+  if (!complete) { console.warn('[OpsHC] no complete rows parsed — keeping fallback values'); return; }
+
+  top.sort((a, b) => b.need - a.need || a.name.localeCompare(b.name));
+  Object.assign(DATA.opsHC, {
+    currentHC: current, optimumHC: optimal,
+    hiringNeeded: hire, surplusHC: surplus, netNeed: hire - surplus,
+    okCount: ok, needHireCount: needN, surplusCount: surN,
+    outletCount: complete, pendingCheck: pending,
+    topOutlets: top,
+    byCity: Object.entries(cityMap).map(([city, need]) => ({ city, need })).sort((a, b) => b.need - a.need),
+    loaded: true,
+  });
+  console.log('[OpsHC] current', current, 'optimal', optimal, 'hiring needed', hire, 'surplus', surplus, 'outlets', complete, 'pending', pending);
 }
 
 // ============================================================
@@ -4481,28 +4576,45 @@ function renderRecruitment() {
 
   // ── OPS X PPM HEADCOUNT DASHBOARD ────────────────────────────────
   const hc = DATA.opsHC;
-  document.getElementById('hc-hire-needed').textContent = hc.hiringNeeded;
-  document.getElementById('hc-ok-count').textContent    = hc.okCount + hc.surplusCount;
-  document.getElementById('hc-need-hire-count').textContent = hc.needHireCount;
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('hc-current',        hc.currentHC.toLocaleString('id'));
+  setTxt('hc-optimal',        hc.optimumHC.toLocaleString('id'));
+  setTxt('hc-hire-needed',    hc.hiringNeeded.toLocaleString('id'));
+  setTxt('hc-need-hire-count', hc.needHireCount.toLocaleString('id'));
+  setTxt('hc-current-sub',    `${hc.outletCount} outlet dengan data lengkap`
+                              + (hc.pendingCheck ? ` · ${hc.pendingCheck} outlet "Cek data" belum dihitung` : ''));
+  setTxt('hc-optimal-sub',    `Selisih vs current: ${(hc.optimumHC - hc.currentHC) >= 0 ? '+' : ''}${hc.optimumHC - hc.currentHC}`);
+  setTxt('hc-hire-needed-sub', `Net ${hc.netNeed >= 0 ? '+' : ''}${hc.netNeed} setelah ${hc.surplusHC} kelebihan HC di outlet lain`);
+  setTxt('hc-ok-count-sub',   `${hc.okCount} outlet sudah OK · ${hc.surplusCount} outlet over HC`);
 
-  // Vacant by position cards
-  const vacantContainer = document.getElementById('hc-vacant-summary');
-  if (vacantContainer) {
-    const posColors = ['#3b82f6','#10b981','#f59e0b','#ef4444','#8b5cf6','#06b6d4'];
-    const posNames = { SBM: 'Senior Branch Manager', BM: 'Branch Manager', CE: 'Customer Executive', HA: 'Health Advisor', TTK: 'Tenaga Teknis Kefarmasian', APT: 'Apoteker' };
-    vacantContainer.innerHTML = hc.vacancyByPosition.map((p, i) => `
-      <div class="hc-vacant-card" style="border-color:${posColors[i]};">
-        <div class="hc-pos-name">${p.name}</div>
-        <div class="hc-pos-count" style="color:${posColors[i]};">${p.count}</div>
-        <div class="hc-pos-label">${posNames[p.name] || p.name}</div>
-      </div>`).join('');
+  // Outlets with the biggest hiring need
+  const topEl = document.getElementById('hc-top-outlets');
+  if (topEl) {
+    if (!hc.topOutlets.length) {
+      topEl.innerHTML = '<div style="padding:14px;color:#94a3b8;font-size:12px;">Tidak ada outlet dengan kebutuhan hiring.</div>';
+    } else {
+      const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      topEl.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px;">
+        <thead><tr style="background:#f1f5f9;text-align:left;">
+          <th style="padding:6px 10px;">#</th><th style="padding:6px 10px;">Outlet</th><th style="padding:6px 10px;">Kota</th>
+          <th style="padding:6px 10px;text-align:right;">Current</th><th style="padding:6px 10px;text-align:right;">Optimal</th>
+          <th style="padding:6px 10px;text-align:right;">Needs Hiring</th></tr></thead>
+        <tbody>${hc.topOutlets.map((o, i) => `<tr style="border-top:1px solid #e5e7eb;">
+          <td style="padding:6px 10px;color:#94a3b8;">${i + 1}</td>
+          <td style="padding:6px 10px;font-weight:600;">${esc(o.name)}</td>
+          <td style="padding:6px 10px;color:#64748b;">${esc(o.city)}</td>
+          <td style="padding:6px 10px;text-align:right;">${o.current}</td>
+          <td style="padding:6px 10px;text-align:right;">${o.optimal}</td>
+          <td style="padding:6px 10px;text-align:right;font-weight:700;color:#dc2626;">+${o.need}</td></tr>`).join('')}</tbody></table>`;
+    }
   }
+  setTxt('hc-top-subtitle', `${hc.topOutlets.length} outlet dengan Needs hiring > 0 (kolom M) · diurutkan dari kebutuhan terbesar`);
 
   // HC Status donut chart
   createChart('chart-hc-status', {
     type: 'doughnut',
     data: {
-      labels: ['Sudah OK', 'Harus Hiring', 'Kelebihan'],
+      labels: ['Sudah OK', 'Perlu Hiring', 'Kelebihan (Over HC)'],
       datasets: [{
         data: [hc.okCount, hc.needHireCount, hc.surplusCount],
         backgroundColor: ['#16a34a', '#ef4444', '#f59e0b'],
@@ -4516,31 +4628,32 @@ function renderRecruitment() {
         legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
         datalabels: { display: true, color: '#fff', font: { weight: 'bold', size: 13 }, formatter: (v, ctx) => {
           const total = ctx.chart.data.datasets[0].data.reduce((a,b)=>a+b,0);
-          return v + '\n(' + ((v/total)*100).toFixed(0) + '%)';
+          return v + '\n(' + (total ? ((v/total)*100).toFixed(0) : 0) + '%)';
         }}
       },
       cutout: '55%'
     }
   });
 
-  // Vacancy by position bar chart
+  // Hiring need by city (top 10)
+  const cityTop = hc.byCity.slice(0, 10);
   createChart('chart-hc-vacant', {
     type: 'bar',
     data: {
-      labels: hc.vacancyByPosition.map(p => p.name),
+      labels: cityTop.map(c => c.city.replace(/^KOTA |^KABUPATEN /, '')),
       datasets: [{
-        label: 'Vacancy Count',
-        data: hc.vacancyByPosition.map(p => p.count),
-        backgroundColor: hc.vacancyByPosition.map(p => p.color),
+        label: 'Needs Hiring',
+        data: cityTop.map(c => c.need),
+        backgroundColor: PALETTE.concat(PALETTE).slice(0, cityTop.length),
         borderRadius: 6
       }]
     },
     options: {
       responsive: true, maintainAspectRatio: true,
       plugins: { legend: { display: false },
-        datalabels: { display: true, color: '#1e293b', font: { weight: 'bold', size: 13 }, formatter: v => v }
+        datalabels: { display: true, color: '#1e293b', font: { weight: 'bold', size: 12 }, anchor: 'end', align: 'top', formatter: v => v }
       },
-      scales: { y: { beginAtZero: true } }
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { font: { size: 9 }, maxRotation: 60, minRotation: 30 } } }
     }
   });
 
@@ -5301,6 +5414,55 @@ function renderOverview() {
 
   const retentionRate12 = DATA.retentionRateRolling[lastRetIdx2].toFixed(1); // e.g. 57.7
   set('ov-active-hc',   DATA.activeHC.toLocaleString('id'));
+
+  // ── Outlet team by Job Position (live from Active Alproean) ────────
+  (function renderOutletByPosition() {
+    const list = DATA.outletByPosition || [];
+    const total = DATA.outletHC || list.reduce((a, x) => a + x.count, 0);
+    const subEl = document.getElementById('ov-outlet-subtitle');
+    const tblEl = document.getElementById('ov-outlet-table');
+    if (!tblEl) return;
+    if (!list.length) {
+      if (subEl) subEl.textContent = 'Menunggu data Active Alproean…';
+      tblEl.innerHTML = '<div style="padding:14px;color:#94a3b8;font-size:12px;">Data belum dimuat.</div>';
+      renderNA('chart-ov-outlet-pos', 'Data Active Alproean belum dimuat');
+      return;
+    }
+    const canvas = document.getElementById('chart-ov-outlet-pos');
+    if (canvas) { canvas.style.display = ''; const ph = canvas.parentNode.querySelector('.na-placeholder'); if (ph) ph.remove(); }
+    const nonOutlet = Math.max(0, DATA.activeHC - total);
+    if (subEl) subEl.textContent = `${total.toLocaleString('id')} staf outlet dari ${DATA.activeHC.toLocaleString('id')} Active HC · ${nonOutlet.toLocaleString('id')} lainnya HQ / entitas non-outlet`;
+    const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const title = t => t.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    tblEl.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead><tr style="background:#f1f5f9;text-align:left;">
+        <th style="padding:6px 10px;">Job Position</th>
+        <th style="padding:6px 10px;text-align:right;">Staf</th>
+        <th style="padding:6px 10px;text-align:right;">%</th></tr></thead>
+      <tbody>${list.map(x => `<tr style="border-top:1px solid #e5e7eb;">
+        <td style="padding:6px 10px;font-weight:600;">${esc(title(x.pos))}</td>
+        <td style="padding:6px 10px;text-align:right;">${x.count.toLocaleString('id')}</td>
+        <td style="padding:6px 10px;text-align:right;color:#64748b;">${(x.count / total * 100).toFixed(1)}%</td></tr>`).join('')}</tbody>
+      <tfoot><tr style="border-top:2px solid #cbd5e1;background:#f8fafc;font-weight:700;">
+        <td style="padding:6px 10px;">Total Outlet Team</td>
+        <td style="padding:6px 10px;text-align:right;">${total.toLocaleString('id')}</td>
+        <td style="padding:6px 10px;text-align:right;">100%</td></tr></tfoot></table>`;
+
+    createChart('chart-ov-outlet-pos', {
+      type: 'bar',
+      data: {
+        labels: list.map(x => title(x.pos).replace('Farmasi / Health Advisor Intern - Maganghub', 'Intern Farmasi/HA (MagangHub)')),
+        datasets: [{ label: 'Staf outlet', data: list.map(x => x.count),
+          backgroundColor: list.map((_, i) => PALETTE[i % PALETTE.length]), borderRadius: 4 }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false },
+          datalabels: { display: true, anchor: 'end', align: 'right', color: '#1e293b', font: { weight: 'bold', size: 10 }, formatter: v => v } },
+        scales: { x: { beginAtZero: true, grace: '12%', ticks: { precision: 0 } }, y: { ticks: { font: { size: 10 } } } }
+      }
+    });
+  })();
   set('ov-newhire',     periodHire);
   set('ov-resigned',    periodResign);
   set('ov-retention',   retentionRate12 + '%');
@@ -5868,6 +6030,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fetchExitInterviews(),
         fetchCandidateTracker(),
         fetchRecruitmentSummary(),
+        fetchOpsHeadcount(),
         fetchLivePayrollData(),
       ]);
 

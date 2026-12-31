@@ -5387,9 +5387,10 @@ function renderOverview() {
   }
   // For pillar display, use the overview latest index
   const ovLatestGaji  = roiGajiArr[ovLatestIdx];
-  const ovLatestRev   = roiRevArr[ovLatestIdx];
-  const ovLatestGM    = roiGMArr[ovLatestIdx]   != null ? roiGMArr[ovLatestIdx]   : roiGMArr[roiSnapshotLast];
-  const ovLatestRatio = roiRatArr[ovLatestIdx]  != null ? roiRatArr[ovLatestIdx]  : roiRatArr[roiSnapshotLast];
+  const _lastNN = (arr, from) => { for (let i = Math.min(from, arr.length - 1); i >= 0; i--) if (arr[i] != null) return arr[i]; for (let i = arr.length - 1; i >= 0; i--) if (arr[i] != null) return arr[i]; return 0; };
+  const ovLatestRev   = roiRevArr[ovLatestIdx] != null ? roiRevArr[ovLatestIdx] : _lastNN(roiRevArr, ovLatestIdx);
+  const ovLatestGM    = roiGMArr[ovLatestIdx]   != null ? roiGMArr[ovLatestIdx]   : _lastNN(roiGMArr, roiSnapshotLast);
+  const ovLatestRatio = roiRatArr[ovLatestIdx]  != null ? roiRatArr[ovLatestIdx]  : _lastNN(roiRatArr, roiSnapshotLast);
 
   // HC for the overview month (use activeHCMonthly if available, else current active)
   const ovHC = (DATA.activeHCMonthly[ovLatestIdx] != null ? DATA.activeHCMonthly[ovLatestIdx] : null)
@@ -6038,7 +6039,7 @@ document.addEventListener('DOMContentLoaded', () => {
       updateDashboard();
       console.log('[Init] All live fetches complete — dashboard updated');
     } catch (err) {
-      console.error('[Init] Live fetch error:', err);
+      console.error('[Init] Live fetch error:', err, String(err.stack).slice(0,600));
       setFetchStatus('error', `❌ Sebagian data gagal fetch: ${err.message}`);
       updateDashboard(); // still re-render with whatever succeeded
     }
